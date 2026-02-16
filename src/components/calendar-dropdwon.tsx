@@ -95,9 +95,17 @@ const CalendarDropdown = ({
 
             {/* month */}
             <div className="relative flex items-center justify-center gap-7.25 mb-6">
-              <img src={arrow_left} alt="arrow left" className="size-6" />
+              <img
+                src={arrow_left}
+                alt="arrow left"
+                className="size-6 cursor-pointer"
+              />
               <span className="text-sm">November 2023</span>
-              <img src={arrow_right} alt="arrow right" className="size-6" />
+              <img
+                src={arrow_right}
+                alt="arrow right"
+                className="size-6 cursor-pointer"
+              />
             </div>
 
             {/* days in the week names */}
@@ -124,7 +132,7 @@ const CalendarDropdown = ({
                 return (
                   <div
                     key={i}
-                    className="relative h-16 sm:h-13 xl:h-14.5 2xl:h-[91.2px] flex items-start justify-start p-2
+                    className="relative h-16 sm:h-13 lg:h-11 xl:h-13.25 2xl:h-18 flex items-start justify-start p-2
                     border border-[#242424] text-[9.94px] font-medium"
                   >
                     <span
