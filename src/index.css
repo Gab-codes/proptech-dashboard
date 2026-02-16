@@ -70,3 +70,9 @@
     @apply bg-background text-foreground overflow-x-hidden;
   }
 }
+
+@media (min-width: 1600px) {
+  .chat-button-fixed {
+    right: calc((100vw - 1600px) / 2 + 2.5rem);
+  }
+}

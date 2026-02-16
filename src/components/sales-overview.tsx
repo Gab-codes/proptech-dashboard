@@ -1,42 +1,6 @@
-import ArrowUp from "../assets/img/arrow-up-green.svg";
-import RedArrowDown from "../assets/img/arrow-down-red.svg";
-import ArrowDown from "../assets/img/arrow-down-teal.svg";
+import { STATS } from "@/lib/constant";
 import SalesBarChart from "./sales-barchart";
 
-const stats = [
-  {
-    label: "Total Sales",
-    amount: "₦120,000,000.00",
-    amountColor: "text-[#4545FE]",
-    trendColor: "text-[#12B76A]",
-    trendIcon: ArrowUp,
-    trendValue: "+2.5%",
-  },
-  {
-    label: "MRR",
-    amount: "₦50,000,000.00",
-    amountColor: "text-[#12B76A]",
-    trendColor: "text-[#12B76A]",
-    trendIcon: ArrowUp,
-    trendValue: "+2.5%",
-  },
-  {
-    label: "Commission Revenue",
-    amount: "₦200,000,000.00",
-    amountColor: "text-[#14B8A6]",
-    trendColor: "text-[#12B76A]",
-    trendIcon: ArrowDown,
-    trendValue: "0.5%",
-  },
-  {
-    label: "GMV",
-    amount: "₦100,000,000.00",
-    amountColor: "text-[#F04438]",
-    trendColor: "text-[#F04438]",
-    trendIcon: RedArrowDown,
-    trendValue: "0.5%",
-  },
-];
 const SalesOverview = () => {
   return (
     <section className="bg-white border border-card-border rounded-2xl">
@@ -72,7 +36,7 @@ const SalesOverview = () => {
         <SalesBarChart />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 max-md:pb-2.5 gap-4 w-full lg:w-auto">
-          {stats.map(
+          {STATS.map(
             ({
               label,
               amount,

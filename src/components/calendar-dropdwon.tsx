@@ -3,24 +3,7 @@ import { X, ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import arrow_left from "../assets/img/calendar-arrow-left.svg";
 import arrow_right from "../assets/img/calendar-arrow-right.svg";
-
-interface CalendarDropdownProps {
-  isCalendarOpen: boolean;
-  setIsCalendarOpen: (open: boolean) => void;
-  buttonRef: React.RefObject<HTMLDivElement>;
-}
-
-const DAYS = ["SUN", "MON", "TUE", "WED", "THURS", "FRI", "SAT"];
-
-const CALENDAR_GRID = [
-  ["29", "30", "31", "Nov 1", "2", "3", "4"],
-  ["5", "6", "7", "8", "9", "10", "11"],
-  ["12", "13", "14", "15", "16", "17", "18"],
-  ["19", "20", "21", "22", "23", "24", "25"],
-  ["26", "27", "28", "29", "30", "31", "DEC 1"],
-  ["2", "3", "4", "5", "6", "7", "8"],
-  ["9", "10", "11", "12", "13", "14", "15"],
-];
+import { CALENDAR_GRID, DAYS } from "@/lib/constant";
 
 const CalendarDropdown = ({
   isCalendarOpen,
@@ -112,9 +95,17 @@ const CalendarDropdown = ({
 
             {/* month */}
             <div className="relative flex items-center justify-center gap-7.25 mb-6">
-              <img src={arrow_left} alt="arrow left" className="size-6" />
+              <img
+                src={arrow_left}
+                alt="arrow left"
+                className="size-6 cursor-pointer"
+              />
               <span className="text-sm">November 2023</span>
-              <img src={arrow_right} alt="arrow right" className="size-6" />
+              <img
+                src={arrow_right}
+                alt="arrow right"
+                className="size-6 cursor-pointer"
+              />
             </div>
 
             {/* days in the week names */}
@@ -141,7 +132,7 @@ const CalendarDropdown = ({
                 return (
                   <div
                     key={i}
-                    className="relative h-16 sm:h-13 xl:h-14.5 2xl:h-[91.2px] flex items-start justify-start p-2
+                    className="relative h-16 sm:h-13 lg:h-11 xl:h-13.25 2xl:h-18 flex items-start justify-start p-2
                     border border-[#242424] text-[9.94px] font-medium"
                   >
                     <span

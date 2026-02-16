@@ -1,6 +1,4 @@
-import img1 from "../assets/img/img1.webp";
-import img2 from "../assets/img/img2.webp";
-import img3 from "../assets/img/img3.webp";
+import { CAROUSEL_CARDS } from "@/lib/constant";
 import {
   Carousel,
   CarouselContent,
@@ -8,24 +6,6 @@ import {
   type CarouselApi,
 } from "./ui/carousel";
 import { useState, useEffect } from "react";
-
-const cards = [
-  {
-    tag: "MOST CLICKED",
-    title: "Urban Prime Plaza Premiere",
-    images: [img1, img2],
-  },
-  {
-    tag: "MOST WATCHLISTED",
-    title: "Urban Prime Plaza Premiere",
-    images: [img2, img3, img1, img2, img3],
-  },
-  {
-    tag: "HOTTEST LISTING",
-    title: "Urban Prime Plaza Premiere",
-    images: [img3, img1, img2, img3, img1],
-  },
-];
 
 const CardItem = ({
   tag,
@@ -98,7 +78,7 @@ const OtherActions = () => {
   return (
     <section className="my-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cards.map((card, index) => (
+        {CAROUSEL_CARDS.map((card, index) => (
           <CardItem key={index} {...card} />
         ))}
       </div>
