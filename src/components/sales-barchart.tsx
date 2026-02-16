@@ -9,21 +9,7 @@ import {
 import { useState } from "react";
 import ArrowRight from "../assets/img/arrow-fill-right.svg";
 import ArrowLeft from "../assets/img/arrow-fill-left.svg";
-
-const data = [
-  { month: "Jan", blue: 35, green: 27, red: 9 },
-  { month: "Feb", blue: 5, green: 27, red: 9 },
-  { month: "Mar", blue: 14, green: 6, red: 3 },
-  { month: "Apr", blue: 14, green: 25, red: 9 },
-  { month: "May", blue: 9, green: 2, red: 7 },
-  { month: "Jun", blue: 36, green: 48, red: 7 },
-  { month: "Jul", blue: 23, green: 36, red: 17 },
-  { month: "Aug", blue: 23, green: 6, red: 17 },
-  { month: "Sep", blue: 36, green: 33, red: 6 },
-  { month: "Oct", blue: 28, green: 30, red: 10 },
-  { month: "Nov", blue: 40, green: 22, red: 12 },
-  { month: "Dec", blue: 32, green: 18, red: 8 },
-];
+import { SALES_DATA } from "@/lib/constant";
 
 const VISIBLE_MONTHS = 9;
 
@@ -31,9 +17,9 @@ const SalesBarChart = () => {
   const [startIndex, setStartIndex] = useState(0);
 
   const canScrollLeft = startIndex > 0;
-  const canScrollRight = startIndex + VISIBLE_MONTHS < data.length;
+  const canScrollRight = startIndex + VISIBLE_MONTHS < SALES_DATA.length;
 
-  const visibleData = data.slice(startIndex, startIndex + VISIBLE_MONTHS);
+  const visibleData = SALES_DATA.slice(startIndex, startIndex + VISIBLE_MONTHS);
 
   const yTicks = [0, 10, 20, 30, 40, 50];
 
@@ -118,7 +104,9 @@ const SalesBarChart = () => {
         {/* right button */}
         <button
           onClick={() =>
-            setStartIndex((i) => Math.min(data.length - VISIBLE_MONTHS, i + 1))
+            setStartIndex((i) =>
+              Math.min(SALES_DATA.length - VISIBLE_MONTHS, i + 1),
+            )
           }
           disabled={!canScrollRight}
           className={`size-4.5 rounded-full bg-card-border flex items-center justify-center ${

@@ -1,53 +1,9 @@
 import logo from "../assets/img/logo.svg";
-import budgeting from "../assets/img/Budgeting.svg";
-import calender from "../assets/img/Calendar.svg";
-import search from "../assets/img/search-icon.svg";
-import payout from "../assets/img/Payout.svg";
-import marketplace from "../assets/img/Marketplace.svg";
-import home from "../assets/img/Home1.svg";
-import toolbox from "../assets/img/Toolbox.svg";
-import user from "../assets/img/Profile1.svg";
-import article from "../assets/img/Article.svg";
-import scroll from "../assets/img/Scroll.svg";
-import task from "../assets/img/task-square.svg";
 import { useState, useRef } from "react";
 import BudgetModal from "./budget-modal";
 import CalendarDropdown from "./calendar-dropdwon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
-
-type IconAction = "budget" | "calendar" | undefined;
-
-const icons: {
-  src: string;
-  alt: string;
-  action?: IconAction;
-  tooltip: string;
-}[] = [
-  {
-    src: budgeting,
-    alt: "budgeting icon",
-    action: "budget",
-    tooltip: "Budgeting",
-  },
-  {
-    src: calender,
-    alt: "calendar icon",
-    action: "calendar",
-    tooltip: "Calendar",
-  },
-  { src: search, alt: "search icon", tooltip: "Search Activity" },
-  { src: payout, alt: "payout icon", tooltip: "Payout Center" },
-  { src: marketplace, alt: "marketplace icon", tooltip: "Marketplace" },
-];
-
-const navItems = [
-  { href: "#", icon: home, label: "Dashboard", active: true },
-  { href: "#", icon: toolbox, label: "Listings" },
-  { href: "#", icon: user, label: "Users" },
-  { href: "#", icon: article, label: "Request" },
-  { href: "#", icon: scroll, label: "Applications" },
-  { href: "#", icon: task, label: "Tasks" },
-];
+import { NAV_ICONS, NAVITEMS } from "@/lib/constant";
 
 const Header = () => {
   const [isBudgetOpen, setIsBudgetOpen] = useState(false);
@@ -74,7 +30,7 @@ const Header = () => {
 
         <div className="flex items-center gap-2.25 md:gap-5">
           <div className="flex items-center gap-2 md:gap-4 max-sm:fixed max-sm:bottom-0 max-sm:left-0 max-sm:right-0 max-sm:z-50 max-sm:bg-primary max-sm:p-3 max-sm:pb-4 max-sm:justify-around max-sm:border-t max-sm:border-white/10">
-            {icons.map(({ src, alt, action, tooltip }, idx) => (
+            {NAV_ICONS.map(({ src, alt, action, tooltip }, idx) => (
               <div
                 key={idx}
                 className="relative"
@@ -102,7 +58,7 @@ const Header = () => {
 
       {/* header bottom  */}
       <nav className="px-4 lg:px-15 py-4 bg-white flex items-center lg:justify-between overflow-x-auto gap-4 lg:gap-0 lg:overflow-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-        {navItems.map(({ href, icon, label, active }) => (
+        {NAVITEMS.map(({ href, icon, label, active }) => (
           <a
             key={label}
             href={href}
